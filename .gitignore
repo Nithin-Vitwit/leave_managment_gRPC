@@ -1,0 +1,38 @@
+# Compiled Go binaries and packages
+###################################
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.a
+*.out
+
+/vendor/
+/bin/
+
+# IDE/Editor Files
+##################
+.idea/
+.vscode/
+*~
+
+# Generated Files
+##################
+# Generated Protobuf Go files
+**/*.pb.go
+
+# Dependencies and Caching
+##########################
+# Go build cache
+.cache/
+
+
+# Environment and Data
+######################
+# Environment variables (CRUCIAL! Contains passwords/keys)
+.env
+# Database backup/data files (if any were created locally)
+*.db
+*.sqlite
+*.dat

@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+// FIX: Added ";proto" to define the Go package name explicitly.
+// This resolves the "generated file does not match prefix" error.
+option go_package = "leave-management/proto;proto";
+
+service LeaveService {
+  rpc GetEmployee (GetEmployeeRequest) returns (EmployeeResponse);
+  rpc ApplyLeave (ApplyLeaveRequest) returns (ApplyLeaveResponse);
+  rpc GetEmployeeLeaves (GetEmployeeLeavesRequest) returns (LeavesResponse);
+  rpc GetPendingLeaves (GetPendingLeavesRequest) returns (LeavesResponse);
+  rpc GrantLeave (GrantLeaveRequest) returns (ActionResponse);
+  rpc DeclineLeave (DeclineLeaveRequest) returns (ActionResponse);
+}
+
+// ---------------- Messages ----------------
+message Employee {
+  string name = 1;
+  string id = 2;
+}
+
+message Leave {
+  string name = 1;
+  string emp_id = 2;
+  string reason = 3;
+  // Dates are sent as strings in "02-01-2006" format
+  string from_date = 4;
+  string to_date = 5;
+  string status = 6;
+}
+
+message GetEmployeeRequest {
+  string id = 1;
+}
+
+message EmployeeResponse {
+  Employee employee = 1;
+}
+
+message ApplyLeaveRequest {
+  string emp_id = 1;
+  Leave leave_data = 2;
+}
+
+message ApplyLeaveResponse {
+  string message = 1;
+  string status = 2;
+}
+
+message GetEmployeeLeavesRequest {
+  string emp_id = 1;
+}
+
+message GetPendingLeavesRequest {}
+
+message LeavesResponse {
+  repeated Leave leaves = 1;
+}
+
+message GrantLeaveRequest {
+  int32 index = 1;
+}
+
+message DeclineLeaveRequest {
+  int32 index = 1;
+}
+
+message ActionResponse {
+  string message = 1;
+}
